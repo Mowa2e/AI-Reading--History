@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!--  放入這三行開始 -->
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+    <!--  放入這三行結束 -->
+
+    <!-- Web App 額外標籤，優化全螢幕體驗 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <title>圖書閱讀紀錄查詢</title>
+
+    <!-- 載入 Google API 與 Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+
+    <!-- 載入自定義樣式 -->
+    <link rel="stylesheet" href="./all.css">
+
+    <!-- 引入 Google Fonts 添加現代化字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 頁首標題 -->
+        <header class="app-header">
+            <img src="./icon.png" alt="紀錄圖標" class="header-icon">
+            <h1>圖書閱讀紀錄查詢</h1>
+        </header>
+
+        <!-- 登入與授權區塊 -->
+        <section id="auth-section" class="section-card fade-in">
+            <h2 class="section-title">歡迎使用</h2>
+            <p class="section-desc">請登入您的 Google 帳號以讀取試算表資料。</p>
+
+            <!-- 操作按鈕 -->
+            <div class="auth-buttons">
+                <!-- 授權按鈕，使用 JavaScript 綁定點擊事件 -->
+                <button id="authorize_button" class="btn btn-primary" onclick="handleAuthClick()">Google 授權登入</button>
+                <button id="signout_button" class="btn btn-secondary" style="display: none;"
+                    onclick="handleSignoutClick()">登出系統</button>
+            </div>
+        </section>
+
+        <!-- 主要內容區塊 (未授權前隱藏) -->
+        <main id="main-content" style="display: none;">
+
+            <!-- 搜尋與過濾工具列 -->
+            <section class="tools-section fade-in" style="margin-bottom: 24px;">
+                <!-- 搜尋欄 -->
+                <div class="search-container">
+                    <div class="input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-input" placeholder="搜尋書名..." autocomplete="off">
+                        <button id="btn-clear-input" class="clear-icon-btn" style="display: none;" title="清空輸入框">✖</button>
+                    </div>
+                </div>
+
+                <!-- 讀者選擇區 (動態生成 checkbox) -->
+                <div class="readers-container">
+                    <p class="filter-title">篩選讀者：</p>
+                    <div id="readers-checkboxes" class="checkbox-group">
+                        <!-- 這裡會由 JS 動態插入 <label><input type="checkbox">讀者</label> -->
+                    </div>
+                </div>
+
+                <!-- 操作區塊 -->
+                <div class="action-buttons-container" style="display: flex; gap: 10px; margin-top: 8px;">
+                    <button id="btn-show-all" class="btn btn-secondary">顯示所有書籍</button>
+                    <button id="btn-back-stats" class="btn btn-secondary" style="display: none; background-color: #e0e0e0; color: #333;">返回統計 / 清除搜尋</button>
+                </div>
+            </section>
+
+            <!-- 閱讀統計區塊 (搜尋時會自動隱藏) -->
+            <section id="stats-section" class="stats-section fade-in" style="display: none;">
+                <h3 class="stats-title">📊 閱讀統計摘要</h3>
+                <div id="stats-grid" class="stats-grid">
+                    <!-- 這裡會由 JS 動態生成統計卡片 -->
+                </div>
+            </section>
+
+            <!-- 狀態提示訊息 -->
+            <div id="status-message" class="status-message">載入資料中...</div>
+
+            <!-- 搜尋結果區塊 (以表格呈現) -->
+            <section id="results-container" class="results-container table-responsive">
+                <!-- Javascript將在這裡產生 table 結構 -->
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 載入自定義邏輯腳本 -->
+    <script src="./all.js"></script>
+</body>
+
+</html>
